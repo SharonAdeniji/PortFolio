@@ -42,28 +42,7 @@ const SKILL_GROUPS: SkillCategory[] = [
       { name: 'VS Code', proficiency: 3 },
     ],
   },
-  {
-    label: 'Design',
-    skills: [
-      { name: 'Figma', proficiency: 3 },
-      { name: 'UI/UX Design', proficiency: 3 },
-      { name: 'Typography', proficiency: 2 },
-      { name: 'Design Systems', proficiency: 2 },
-      { name: 'Prototyping', proficiency: 2 },
-      { name: 'Color Theory', proficiency: 2 },
-    ],
-  },
-  {
-    label: 'Photography',
-    skills: [
-      { name: 'Composition', proficiency: 3 },
-      { name: 'Lighting', proficiency: 3 },
-      { name: 'Post-processing', proficiency: 2 },
-      { name: 'Color Grading', proficiency: 2 },
-      { name: 'Portrait', proficiency: 2 },
-      { name: 'Landscape', proficiency: 3 },
-    ],
-  },
+  
 ]
 
 export default function SkillsApp() {
@@ -76,17 +55,11 @@ export default function SkillsApp() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        <div className="grid grid-cols-3 gap-8 max-w-4xl">
+        <div className="grid grid-cols-2 gap-8 max-w-4xl">
           {/* Developer Stats */}
           <div className="flex flex-col items-center text-center">
             <p className="font-display text-5xl font-bold text-clay mb-1">12</p>
             <p className="font-mono text-xs text-stone uppercase tracking-widest">Technologies</p>
-          </div>
-
-          {/* Designer Stats */}
-          <div className="flex flex-col items-center text-center">
-            <p className="font-display text-5xl font-bold text-clay mb-1">5+</p>
-            <p className="font-mono text-xs text-stone uppercase tracking-widest">Design Tools</p>
           </div>
 
           {/* Human Stats */}
@@ -153,7 +126,7 @@ export default function SkillsApp() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <p className="font-mono text-xs text-stone">Developer since: 2021 — Uptime: 4 years, 0 crashes</p>
+          <p className="font-mono text-xs text-stone">Developer since: 2022 — Uptime: 4 years, 0 crashes</p>
         </motion.div>
       </div>
     </div>

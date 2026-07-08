@@ -21,13 +21,15 @@ export default function AboutApp() {
       <div className="w-60 bg-parchment border-r border-stone border-opacity-20 p-6 flex flex-col overflow-y-auto">
         {/* Profile Section */}
         <div className="flex flex-col items-center mb-8">
-          <div
-            className="w-32 h-32 rounded-full bg-stone bg-opacity-10 border-4 border-bark flex items-center justify-center mb-4"
-          >
-            <span className="text-stone text-sm font-mono">Photo</span>
+          <div className="w-40 h-48 rounded-3xl overflow-hidden border-4 border-bark/80 bg-stone bg-opacity-10 mb-4 shadow-lg shadow-bark/25 ring-2 ring-cream/40">
+            <img
+              src="/images/s.jpg"
+              alt="Sharon portrait"
+              className="w-full h-full object-cover object-center"
+            />
           </div>
           <h2 className="font-display text-2xl font-bold text-soil text-center mb-1">Sharon</h2>
-          <p className="font-mono text-xs text-stone text-center">Creative Developer & Photographer</p>
+          <p className="font-mono text-xs text-stone text-center">Creative Developer</p>
         </div>
 
         {/* Navigation */}
@@ -76,46 +78,52 @@ function BioSection() {
       <h1 className="font-display text-3xl font-bold text-clay mb-6">About Me</h1>
 
       <p>
-        Hi, I'm Sharon—a creative developer and photographer passionate about building beautiful digital experiences.
-        I believe that great design is invisible, seamlessly blending aesthetics with function to create moments of
-        genuine delight.
-      </p>
-
-      <p>
-        With a background in both design and development, I approach problems holistically. Whether I'm crafting React
-        components, composing photographs, or architecting user experiences, I'm always thinking about the human on the
-        other side of the screen. Every pixel, every interaction, every frame should tell a story.
-      </p>
-
-      <p>
-        When I'm not coding or behind the camera, you'll find me exploring new places, reading design theory, or
-        tinkering with side projects. This portfolio—designed as a warm desktop OS—is a reflection of my design
-        philosophy: thoughtful, human-centered, and just a little bit nostalgic.
+        Hello, and welcome to my workspace. I'm Sharon Adeniji, a Computer Science student who enjoys building
+        software that's both functional and enjoyable to use. My journey into tech has been driven by curiosity and a
+        desire to understand how great digital products are made. Along the way, I've worked with technologies like
+        React, Next.js, TypeScript, Tailwind CSS, GraphQL, Node.js, and MongoDB to create projects that strengthen both
+        my technical skills and problem-solving ability. Outside of development, photography gives me a creative outlet
+        and has shaped my appreciation for detail, composition, and user experience. Whether I'm designing an interface
+        or developing an API, I aim to create work that is thoughtful, reliable, and always leaves room for learning.
       </p>
     </div>
   )
 }
 
 function StorySection() {
-  const milestones = [
-    { year: '2015', description: 'Started learning web development through online courses and self-directed projects.' },
-    { year: '2017', description: 'Completed my first freelance web design project. Fell in love with React shortly after.' },
-    { year: '2019', description: 'Transitioned to full-time web development. Picked up photography as a creative outlet.' },
-    { year: '2021', description: 'Launched personal photography brand and began exhibition work.' },
-    { year: '2023', description: 'Started exploring the intersection of design systems and creative coding.' },
-    { year: '2025', description: 'Building thoughtful digital experiences and continuing to grow.' },
-  ]
-
   return (
     <div className="space-y-4">
       <h1 className="font-display text-3xl font-bold text-clay mb-8">My Journey</h1>
 
-      {milestones.map((milestone, idx) => (
-        <div key={idx} className="flex gap-4 pb-4 border-b border-stone border-opacity-20 last:border-0">
-          <span className="font-mono font-bold text-clay min-w-fit">{milestone.year}</span>
-          <p className="text-stone">{milestone.description}</p>
-        </div>
-      ))}
+      <div className="space-y-4 text-stone">
+        <p>
+          My journey into technology began in <strong>2022</strong>, shortly after completing secondary school. I
+          was immediately drawn to web development because it combined creativity with problem-solving in a way that
+          felt exciting and meaningful. What started as a curiosity quickly became a passion, and I committed myself to
+          learning and building consistently.
+        </p>
+
+        <p>
+          Along the way, I was admitted to study <strong>Computer Science</strong> at university, where I expanded my
+          knowledge through courses in Python, C++, and C#. Outside the classroom, I continued exploring modern web
+          technologies, progressing from HTML and CSS to JavaScript, React, TypeScript, GraphQL, Tailwind CSS, Next.js,
+          Node.js, MongoDB, and Cloudinary. Each new technology has strengthened my understanding of how to build
+          applications that are both functional and enjoyable to use.
+        </p>
+
+        <p>
+          In <strong>2023</strong>, I also discovered photography. What began as another creative interest has had a
+          lasting impact on how I approach software development. Photography taught me to pay attention to composition,
+          balance, storytelling, and the small details that shape a user's experience. Those lessons continue to
+          influence the way I design interfaces and build digital products.
+        </p>
+
+        <p>
+          Today, I'm still learning, experimenting, and challenging myself with every project I build. I believe that
+          great software comes from combining technical knowledge with creativity, and I'm excited to keep growing as
+          both a developer and a creative.
+        </p>
+      </div>
     </div>
   )
 }
@@ -160,27 +168,27 @@ function ValuesSection() {
 
 function FunFactsSection() {
   const facts = [
-    "I always have a camera with me, even on days I don't plan to take photos.",
-    'My favorite programming language is the one that best solves the problem at hand.',
-    'I can recite the entire Playfair Display specimen sheet from memory (just kidding, but I do love that typeface).',
-    'I have a strong preference for terminal interfaces and once tried to redesign my entire OS as one.',
-    'I maintain a journal where I sketch UI ideas and write terrible poetry in equal measure.',
-    'My ideal vacation involves visiting museums, bookstores, and undiscovered cafés.',
-    'I believe that bugs are just features waiting to be discovered in a different way.',
-    'I once spent an entire weekend perfecting the hover animation on a single button.',
+    '✓ Started coding before university',
+    '✓ Can spend hours learning something new when curious',
+    '✓ Photographer by passion, developer by obsession',
+    '✓ Always collecting new skills',
+    '✓ Enjoys a good challenge',
+    '✓ Believes every project has a story behind it',
+    '✓ Likes turning random ideas into experiments',
+    '✓ Probably has too many things she wants to learn at once 😄',
   ]
 
   return (
     <div className="space-y-4">
-      <h1 className="font-display text-3xl font-bold text-clay mb-8">Fun Facts</h1>
+      <h1 className="font-display text-3xl font-bold text-clay mb-8">Fun Facts.exe</h1>
 
-      <ol className="space-y-3 list-decimal list-inside">
+      <ul className="space-y-3 list-inside">
         {facts.map((fact, idx) => (
           <li key={idx} className="text-stone leading-relaxed">
             <span className="text-soil">{fact}</span>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   )
 }

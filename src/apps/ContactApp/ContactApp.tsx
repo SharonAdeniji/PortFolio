@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Github, Linkedin, Mail, CheckCircle2 } from 'lucide-react'
 import { useToastStore } from '@/components/Toast'
+import { API_URL } from '@/config/api'
 
 type FormData = {
   name: string
@@ -21,20 +22,20 @@ const SOCIAL_LINKS: SocialLink[] = [
   {
     icon: <Github size={20} />,
     platform: 'GitHub',
-    handle: 'sharon',
-    url: 'https://github.com/sharon',
+    handle: 'SharonAdeniji',
+    url: 'https://github.com/SharonAdeniji',
   },
   {
     icon: <Linkedin size={20} />,
     platform: 'LinkedIn',
-    handle: 'sharon-adeyemi',
-    url: 'https://linkedin.com/in/sharon-adeyemi',
+    handle: 'sharon-adeniji-8b5148346',
+    url: 'https://l.instagram.com/?u=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fsharon-adeniji-8b5148346%3Futm_source%3Dshare%26utm_campaign%3Dshare_via%26utm_content%3Dprofile%26utm_medium%3Dandroid_app%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGngLsZ6Jzj20h8791SBJ5cGI9XSlxeuDJuuUA9fxWqkTD5hqSMZyolSXRNjBw_aem_XUL4JLRhMkU3lnZvrrEXfQ&e=AT5FM32rF_Vlm1D-o7_UweZWVxS3dHfHLO2m471aTbsjm5zb9KdIxmq1r03ODd_a90bL2N9gmmscbaWVrFyWKGq-6qxHoSWcG3g1GRiVGQ',
   },
   {
     icon: <Mail size={20} />,
     platform: 'Email',
-    handle: 'sharon@example.com',
-    url: 'mailto:sharon@example.com',
+    handle: 'sharonadeniji06@gmail.com',
+    url: 'https://mail.google.com/mail/?view=cm&fs=1&to=sharonadeniji06@gmail.com',
   },
 ]
 
@@ -55,15 +56,34 @@ export default function ContactApp() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    const send = async () => {
+      try {
+        const res = await fetch(`${API_URL}/messages`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        })
 
-    console.log('Message submitted:', formData)
-    addToast('Message sent! I\'ll get back to you soon.', 'success')
+        if (!res.ok) throw new Error('Failed to send message')
 
-    setIsSubmitted(true)
-    setTimeout(() => {
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      setIsSubmitted(false)
-    }, 3000)
+        addToast('Message sent! I\'ll get back to you soon.', 'success')
+        setIsSubmitted(true)
+        setTimeout(() => {
+          setFormData({ name: '', email: '', subject: '', message: '' })
+          setIsSubmitted(false)
+        }, 3000)
+      } catch (err) {
+        console.error(err)
+        addToast('Failed to send message. Please try again or email directly.', 'error')
+        // fallback: open user's mail client prefilled
+        const mailto = `https://mail.google.com/mail/?view=cm&fs=1&to=sharonadeniji06@gmail.com&su=${encodeURIComponent(
+          formData.subject || 'Message from portfolio'
+        )}&body=${encodeURIComponent(formData.message)}`
+        window.open(mailto, '_blank', 'noopener')
+      }
+    }
+
+    send()
   }
 
   return (
